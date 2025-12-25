@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProAudio - Наушники с доставкой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #00adb5;
+        }
+        
+        .contact-info {
+            background: #00adb5;
+            padding: 10px;
+            font-size: 18px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .product-title {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            color: #00adb5;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .order-btn {
+            background: #00adb5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .order-btn:hover {
+            background: #009199;
+        }
+        
+        .order-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .order-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            border-color: #00adb5;
+            outline: none;
+        }
+        
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .contact-info {
+                font-size: 16px;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ProAudio</div>
+        <h1>💥P.Shopik💥</h1>
+        <p>Доставка по всему городу. Гарантия качества.</p>
+        <div class="contact-info">
+            <a href="tel:+79638497377">📞 +7 (963) 849-73-77</a>
+            <a href="https://wa.me/79638497377" target="_blank">💬 WhatsApp</a>
+            <a href="https://t.me/@P_Shop1k" target="_blank">📱 Telegram</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h2>Наши наушники</h2>
+        <div class="products" id="productsList">
+            <!-- Товары будут здесь -->
+        </div>
+        
+        <div class="order-form" id="orderForm">
+            <h2>Оформить заказ</h2>
+            <form id="orderFormElement">
+                <div class="form-group">
+                    <label>Выбранный товар:</label>
+                    <input type="text" id="selectedProduct" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ваше имя *</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Номер телефона *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Адрес доставки *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Количество</label>
+                    <select id="quantity">
+                        <option value="1">1 шт</option>
+                        <option value="2">2 шт</option>
+                        <option value="3">3 шт</option>
+                        <option value="4">4 шт</option>
+                        <option value="5">5 шт</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Комментарий к заказу</label>
+                    <textarea id="comment" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="order-btn">Отправить заказ</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2024 ProAudio. Все права защищены.</p>
+        <p>Доставка: 1-2 часа после подтверждения заказа</p>
+    </footer>
+
+    <script>
+        // Твои товары - редактируй здесь!
+        const products = [
+            {
+                id: 1,
+                name: "AirPods Pro 3",
+                price: "8 990 ₽",
+                description: "Шумоподавление, 30 часов работы"
+            },
+            {
+                id: 2,
+                name: "Sony WH-1000XM5",
+                price: "12 490 ₽",
+                description: "Лучшее шумоподавление на рынке"
+            },
+            {
+                id: 3,
+                name: "JBL Tune 710BT",
+                price: "5 990 ₽",
+                description: "Мощный бас, 50 часов работы"
+            },
+            {
+                id: 4,
+                name: "Samsung Buds2 Pro",
+                price: "9 490 ₽",
+                description: "Идеально для Android, Hi-Fi звук"
+            }
+        ];
+
+        // Показываем товары на сайте
+        function displayProducts() {
+            const productsList = document.getElementById('productsList');
+            productsList.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-img">[Фото ${product.name}]</div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <p>${product.description}</p>
+                    <div class="product-price">${product.price}</div>
+                    <button class="order-btn" onclick="openOrderForm('${product.name}', '${product.price}')">
+                        Заказать
+                    </button>
+                `;
+                productsList.appendChild(productCard);
+            });
+        }
+
+        // Открываем форму заказа
+        function openOrderForm(productName, productPrice) {
+            document.getElementById('selectedProduct').value = `${productName} - ${productPrice}`;
+            document.getElementById('orderForm').classList.add('active');
+            window.scrollTo({
+                top: document.getElementById('orderForm').offsetTop,
+                behavior: 'smooth'
+            });
+        }
+
+        // Отправка заказа
+        document.getElementById('orderFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderData = {
+                product: document.getElementById('selectedProduct').value,
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                quantity: document.getElementById('quantity').value,
+                comment: document.getElementById('comment').value,
+                date: new Date().toLocaleString()
+            };
+            
+            // Здесь будет отправка на сервер
+            // Пока просто показываем результат
+            alert(`✅ Заказ оформлен!\n\nИмя: ${orderData.name}\nТелефон: ${orderData.phone}\nТовар: ${orderData.product}\n\nМы свяжемся с вами в течение 10 минут!`);
+            
+            // Очищаем форму
+            this.reset();
+            document.getElementById('orderForm').classList.remove('active');
+            
+            // Отправка в Telegram (нужно настроить бота)
+            // sendToTelegram(orderData);
+        });
+
+        // Запускаем сайт
+        displayProducts();
+
+        // 📱 Автоопределение мессенджеров
+        const userAgent = navigator.userAgent;
+        const phoneLink = document.querySelector('a[href^="tel"]');
+        
+        if (userAgent.includes('WhatsApp')) {
+            phoneLink.href = phoneLink.href.replace('tel:', 'https://wa.me/');
+        } else if (userAgent.includes('Telegram')) {
+            phoneLink.href = 'https://t.me/your_telegram';
+        }
+    </script>
+</body>
+</html>
